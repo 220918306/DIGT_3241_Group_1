@@ -1,0 +1,37 @@
+{
+  "base_url": "http://localhost:8080",
+  "endpoints": [
+    {
+      "name": "owners",
+      "path": "/api/customer/owners",
+      "weight": 40
+    },
+    {
+      "name": "vets",
+      "path": "/api/vet/vets",
+      "weight": 30
+    },
+    {
+      "name": "visits",
+      "path": "/api/visit/visits",
+      "weight": 30
+    }
+  ],
+  "scenarios": {
+    "normal": {
+      "duration": 90,
+      "request_delay": 1.0,
+      "concurrent_users": 8
+    },
+    "peak": {
+      "duration": 60,
+      "request_delay": 0.25,
+      "concurrent_users": 20
+    },
+    "cooldown": {
+      "duration": 90,
+      "request_delay": 1.0,
+      "concurrent_users": 8
+    }
+  }
+}
